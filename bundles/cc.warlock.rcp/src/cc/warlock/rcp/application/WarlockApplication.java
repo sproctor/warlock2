@@ -40,10 +40,9 @@ import org.eclipse.ui.application.IWorkbenchWindowConfigurer;
 
 import cc.warlock.core.settings.WarlockPreferencesScope;
 
-import com.martiansoftware.jsap.FlaggedOption;
-import com.martiansoftware.jsap.JSAP;
-import com.martiansoftware.jsap.JSAPException;
-import com.martiansoftware.jsap.JSAPResult;
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 /**
  * @author Marshall
@@ -63,24 +62,24 @@ public class WarlockApplication implements IApplication, IAdaptable {
 		return _instance;
 	}
 	
+	@Command(name = "warlock2", mixinStandardHelpOptions = false)
+	private static class Arguments {
+		@Option(names = { "-p", "--profile" }, description = "The profile to start Warlock with")
+		String profile;
+	}
+
 	private void parseArguments (String[] arguments)
 	{
-		JSAP jsap = new JSAP();
-		FlaggedOption profileOption = new FlaggedOption("profile",
-			JSAP.STRING_PARSER, JSAP.NO_DEFAULT, JSAP.NOT_REQUIRED, 'p', "profile", "The profile to start Warlock with");
-		
+		Arguments parsed = new Arguments();
 		try {
-			jsap.registerParameter(profileOption);
-		} catch (JSAPException e) {
-			// TODO Auto-generated catch block
+			new CommandLine(parsed)
+				.setUnmatchedArgumentsAllowed(true)
+				.parseArgs(arguments == null ? new String[0] : arguments);
+		} catch (CommandLine.ParameterException e) {
+			// Ignore malformed arguments and fall back to defaults.
 			e.printStackTrace();
 		}
-		
-		JSAPResult result = jsap.parse(arguments);
-		if (result.contains("profile"))
-		{
-			startWithProfile = result.getString("profile");
-		}
+		startWithProfile = parsed.profile;
 	}
 	
 	@Override

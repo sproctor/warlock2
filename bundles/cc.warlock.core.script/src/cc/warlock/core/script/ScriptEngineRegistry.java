@@ -24,8 +24,6 @@ package cc.warlock.core.script;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.martiansoftware.jsap.CommandLineTokenizer;
-
 import cc.warlock.core.client.IWarlockClient;
 import cc.warlock.core.client.IWarlockClientViewer;
 import cc.warlock.core.script.internal.FilesystemScriptProvider;
@@ -102,10 +100,52 @@ public class ScriptEngineRegistry {
 		if (firstSpace > 0)
 		{
 			String args = command.substring(firstSpace+1);
-			arguments = CommandLineTokenizer.tokenize(args);
+			arguments = tokenize(args);
 		}
-		
+
 		return startScript(scriptName, viewer, arguments);
+	}
+
+	/**
+	 * Splits a script argument string into tokens, honoring single and double
+	 * quotes and backslash escapes (replacement for JSAP's CommandLineTokenizer).
+	 */
+	static String[] tokenize (String input) {
+		List<String> tokens = new ArrayList<String>();
+		StringBuilder current = new StringBuilder();
+		boolean inToken = false;
+		char quote = 0; // 0 = not inside quotes, otherwise the active quote char
+		for (int i = 0; i < input.length(); i++) {
+			char c = input.charAt(i);
+			if (quote != 0) {
+				if (c == quote) {
+					quote = 0;
+				} else if (c == '\\' && quote == '"' && i + 1 < input.length()) {
+					current.append(input.charAt(++i));
+				} else {
+					current.append(c);
+				}
+			} else if (c == '\'' || c == '"') {
+				quote = c;
+				inToken = true;
+			} else if (c == '\\' && i + 1 < input.length()) {
+				current.append(input.charAt(++i));
+				inToken = true;
+			} else if (Character.isWhitespace(c)) {
+				if (inToken) {
+					tokens.add(current.toString());
+					current.setLength(0);
+					inToken = false;
+				}
+			} else {
+				current.append(c);
+				inToken = true;
+			}
+		}
+		if (inToken) {
+			tokens.add(current.toString());
+		}
+		return tokens.toArray(new String[0]);
 	}
 	
 	public static IScript startScript (String scriptName, IWarlockClientViewer viewer, String[] arguments)

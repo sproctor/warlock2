@@ -23,8 +23,8 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.equinox.p2.engine,
  org.eclipse.equinox.p2.metadata,
  org.eclipse.equinox.p2.operations,
- org.eclipse.equinox.event,
- com.martiansoftware.jsap
+ org.eclipse.equinox.event
+Import-Package: picocli
 Bundle-ActivationPolicy: lazy
 Export-Package: cc.warlock.rcp.actions,
  cc.warlock.rcp.application,
