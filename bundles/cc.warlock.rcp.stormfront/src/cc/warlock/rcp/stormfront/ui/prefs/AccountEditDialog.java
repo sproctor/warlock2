@@ -69,11 +69,16 @@ public class AccountEditDialog extends Dialog {
 	@Override
 	protected void configureShell(Shell newShell) {
 		super.configureShell(newShell);
-		
+
 		if (username == null)
 			newShell.setText("Add a new account");
 		else
 			newShell.setText("Update an existing account");
+	}
+
+	@Override
+	protected boolean isResizable() {
+		return true;
 	}
 	
 	@Override
@@ -95,7 +100,9 @@ public class AccountEditDialog extends Dialog {
 		
 		new Label(main, SWT.NONE).setText("Username:");
 		usernameField = new TextField(main, SWT.BORDER);
-		usernameField.getTextControl().setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, false));
+		GridData usernameData = new GridData(SWT.FILL, SWT.CENTER, true, false);
+		usernameData.widthHint = 250;
+		usernameField.getTextControl().setLayoutData(usernameData);
 		ModifyListener listener = new ModifyListener() {
 			public void modifyText(ModifyEvent e) {
 				if (getButton(OK) != null)
@@ -113,7 +120,9 @@ public class AccountEditDialog extends Dialog {
 		new Label(main, SWT.NONE).setText("Password:");
 		passwordField = new TextField(main, SWT.BORDER);
 		passwordField.getTextControl().setEchoChar('*');
-		passwordField.getTextControl().setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, false));
+		GridData passwordData = new GridData(SWT.FILL, SWT.CENTER, true, false);
+		passwordData.widthHint = 250;
+		passwordField.getTextControl().setLayoutData(passwordData);
 		passwordField.getTextControl().addModifyListener(listener);
 		if (password != null)
 			passwordField.getTextControl().setText(password);
