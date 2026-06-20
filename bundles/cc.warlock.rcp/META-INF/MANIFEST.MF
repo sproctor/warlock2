@@ -3,7 +3,6 @@ Bundle-ManifestVersion: 2
 Bundle-Name: Warlock: Simutronics Game Client
 Bundle-SymbolicName: cc.warlock.rcp;singleton:=true
 Bundle-Version: 2.0.0.qualifier
-Bundle-ClassPath: warlock2-rcp.jar
 Bundle-Activator: cc.warlock.rcp.plugin.Warlock2Plugin
 Bundle-Vendor: Warlock Team
 Require-Bundle: org.eclipse.core.runtime,
@@ -19,14 +18,13 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.ui.ide,
  org.eclipse.core.filesystem,
  org.eclipse.help,
+ org.eclipse.equinox.app,
  org.eclipse.equinox.p2.core,
  org.eclipse.equinox.p2.engine,
  org.eclipse.equinox.p2.metadata,
  org.eclipse.equinox.p2.operations,
- org.eclipse.equinox.p2.updatechecker,
- org.eclipse.equinox.p2.updatesite,
- org.eclipse.equinox.ds,
- org.eclipse.equinox.event
+ org.eclipse.equinox.event,
+ com.martiansoftware.jsap
 Bundle-ActivationPolicy: lazy
 Export-Package: cc.warlock.rcp.actions,
  cc.warlock.rcp.application,
@@ -43,4 +41,4 @@ Export-Package: cc.warlock.rcp.actions,
  cc.warlock.rcp.util,
  cc.warlock.rcp.views,
  cc.warlock.rcp.wizards
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-17
