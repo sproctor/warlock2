@@ -8,20 +8,20 @@ Warlock 2 is a Simutronics game client (GemStone/DragonRealms via the StormFront
 
 ## Build & run
 
-The build requires **Java 17** (the bundle execution environment), not a newer JDK that may be the shell default. Use the Maven wrapper:
+The build requires **Java 21** (the execution environment required by the Eclipse 2026-06 platform), which is the default JDK in this environment. Use the Maven wrapper:
 
 ```bash
 # Full build: generate parsers, compile, run tests, build the product for all platforms
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./mvnw clean verify
+./mvnw clean verify
 
 # One module (and the modules it depends on)
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./mvnw -am -pl bundles/cc.warlock.core.stormfront verify
+./mvnw -am -pl bundles/cc.warlock.core.stormfront verify
 
 # Resume a failed reactor from a module
 ./mvnw clean verify -rf :cc.warlock.core.stormfront
 ```
 
-- The **first build downloads the Eclipse 2024-12 target platform** (hundreds of MB) from download.eclipse.org.
+- The **first build downloads the Eclipse 2026-06 target platform** (hundreds of MB) from download.eclipse.org.
 - Product archives are written to `releng/cc.warlock.product/target/products/` (one per OS/arch).
 - Run the materialized app (Linux example):
   `releng/cc.warlock.product/target/products/warlock2/linux/gtk/x86_64/warlock2/warlock2`
@@ -32,7 +32,7 @@ Tests are an `eclipse-test-plugin` run by tycho-surefire during `verify` (test c
 
 ```bash
 # Run only the test module
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 ./mvnw -am -pl tests/cc.warlock.core.test verify
+./mvnw -am -pl tests/cc.warlock.core.test verify
 
 # A single class / method
 ./mvnw -am -pl tests/cc.warlock.core.test verify -Dtest=StreamTest
@@ -60,8 +60,8 @@ Bundles are layered; the lower three (`cc.warlock.core*`) are UI-free and the up
 ## Build mechanics worth knowing
 
 - **Generated parsers** land in each bundle's `src-gen/` (gitignored, registered as a Tycho source folder in `build.properties`). `maven-clean-plugin` (configured in `releng/cc.warlock.configuration/pom.xml`) wipes `src-gen/` on `clean`, so parser changes only take effect after a clean. JavaCC must stay `isStatic=false` (the hand-written token manager uses instance state).
-- **Third-party libraries** (commons-lang3/codec, Rhino, antlr-runtime, picocli) come from Maven Central via the `<location type="Maven">` block in `releng/cc.warlock.target/cc.warlock.target.target`. Only antlr-runtime lacks an OSGi manifest and is bnd-wrapped there; the rest ship valid manifests. Because Maven Central bundle symbolic names differ from the old Eclipse Orbit names, bundles depend on these libraries via **`Import-Package`**, not `Require-Bundle`.
-- **Command-line parsing** uses **picocli** (`WarlockApplication.parseArguments` in `cc.warlock.rcp`). The separate script-argument splitter is `ScriptEngineRegistry.tokenize(...)`, a small local shell-style tokenizer (no CLI library provides standalone tokenizing).
+- **Third-party libraries** (commons-lang3, commons-codec, commons-cli, Rhino, antlr-runtime) come from the **Eclipse Orbit 2026-06** p2 site, declared as an `InstallableUnit` location in `releng/cc.warlock.target/cc.warlock.target.target`. Keeping the whole target on p2 (no `<location type="Maven">`) means it resolves in **stock PDE** without the `m2e-pde` connector. Bundles depend on these via **`Import-Package`** (which matches by exported package, so the Orbit bundle symbolic names don't matter), not `Require-Bundle`.
+- **Command-line parsing** uses **Apache commons-cli** (`WarlockApplication.parseArguments` in `cc.warlock.rcp`) — chosen over picocli because picocli isn't in Orbit. The separate script-argument splitter is `ScriptEngineRegistry.tokenize(...)`, a small local shell-style tokenizer (no CLI library provides standalone tokenizing).
 - **Shared build config** (Tycho version, Java release, target platform, environments) lives in the parent pom `releng/cc.warlock.configuration/pom.xml`. The reactor: root `pom.xml` → `bundles`, `features`, `tests`, `releng`.
 - The **product** (`releng/cc.warlock.product/warlock2.product`) is **feature-based** (`useFeatures="true"`): `org.eclipse.platform` + the two warlock features; p2 resolves the full bundle closure.
 - `cc.warlock.rcp/warlock-updates.properties` is generated at build time from `warlock-updates.properties-source` (copy-rename + replacer), substituting the auto-update channel — override with `-Dchannel=...`.

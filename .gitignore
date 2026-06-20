@@ -17,3 +17,15 @@ warlock2*.jar
 
 # Generated at build time from warlock-updates.properties-source
 bundles/cc.warlock.rcp/warlock-updates.properties
+
+# m2e/PDE metadata the Tycho build generates for the reactor & aggregator (pom) modules
+/.project
+/.settings/
+/bundles/.project
+/bundles/.settings/
+/features/.project
+/features/.settings/
+/releng/.project
+/releng/.settings/
+/tests/.project
+/tests/.settings/

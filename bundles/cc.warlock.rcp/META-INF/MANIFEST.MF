@@ -24,7 +24,7 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.equinox.p2.metadata,
  org.eclipse.equinox.p2.operations,
  org.eclipse.equinox.event
-Import-Package: picocli
+Import-Package: org.apache.commons.cli
 Bundle-ActivationPolicy: lazy
 Export-Package: cc.warlock.rcp.actions,
  cc.warlock.rcp.application,
@@ -41,4 +41,4 @@ Export-Package: cc.warlock.rcp.actions,
  cc.warlock.rcp.util,
  cc.warlock.rcp.views,
  cc.warlock.rcp.wizards
-Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-RequiredExecutionEnvironment: JavaSE-21

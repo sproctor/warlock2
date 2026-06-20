@@ -40,9 +40,11 @@ import org.eclipse.ui.application.IWorkbenchWindowConfigurer;
 
 import cc.warlock.core.settings.WarlockPreferencesScope;
 
-import picocli.CommandLine;
-import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
+import org.apache.commons.cli.CommandLine;
+import org.apache.commons.cli.CommandLineParser;
+import org.apache.commons.cli.DefaultParser;
+import org.apache.commons.cli.Options;
+import org.apache.commons.cli.ParseException;
 
 /**
  * @author Marshall
@@ -62,24 +64,19 @@ public class WarlockApplication implements IApplication, IAdaptable {
 		return _instance;
 	}
 	
-	@Command(name = "warlock2", mixinStandardHelpOptions = false)
-	private static class Arguments {
-		@Option(names = { "-p", "--profile" }, description = "The profile to start Warlock with")
-		String profile;
-	}
-
 	private void parseArguments (String[] arguments)
 	{
-		Arguments parsed = new Arguments();
+		Options options = new Options();
+		options.addOption("p", "profile", true, "The profile to start Warlock with");
 		try {
-			new CommandLine(parsed)
-				.setUnmatchedArgumentsAllowed(true)
-				.parseArgs(arguments == null ? new String[0] : arguments);
-		} catch (CommandLine.ParameterException e) {
+			CommandLineParser parser = new DefaultParser();
+			// stopAtNonOption=true: tolerate unrelated Eclipse args instead of failing.
+			CommandLine result = parser.parse(options, arguments == null ? new String[0] : arguments, true);
+			startWithProfile = result.getOptionValue("profile");
+		} catch (ParseException e) {
 			// Ignore malformed arguments and fall back to defaults.
 			e.printStackTrace();
 		}
-		startWithProfile = parsed.profile;
 	}
 	
 	@Override

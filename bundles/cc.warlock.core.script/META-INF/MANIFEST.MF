@@ -15,4 +15,4 @@ Export-Package: cc.warlock.core.script;uses:="org.osgi.framework,org.eclipse.cor
  cc.warlock.core.script.javascript;uses:="cc.warlock.core.script,cc.warlock.core.script.internal,cc.warlock.core.client",
  cc.warlock.core.script.wsl;uses:="cc.warlock.core.script,cc.warlock.core.script.wsl.internal,cc.warlock.core.client"
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-17
+Bundle-RequiredExecutionEnvironment: JavaSE-21

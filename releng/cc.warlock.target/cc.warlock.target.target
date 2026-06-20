@@ -2,63 +2,27 @@
 <?pde version="3.8"?>
 <target name="cc.warlock.target" sequenceNumber="100">
   <locations>
-    <!-- Eclipse platform / RCP from the 2024-12 simultaneous release. -->
+    <!-- Eclipse platform / RCP from the 2026-06 simultaneous release. -->
     <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
       <unit id="org.eclipse.rcp.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.platform.feature.group" version="0.0.0"/>
       <unit id="org.eclipse.equinox.executable.feature.group" version="0.0.0"/>
       <unit id="org.junit" version="0.0.0"/>
       <unit id="org.hamcrest.core" version="0.0.0"/>
-      <repository location="https://download.eclipse.org/releases/2024-12"/>
+      <repository location="https://download.eclipse.org/releases/2026-06"/>
     </location>
 
-    <!-- Third-party libraries that already ship a valid OSGi manifest. -->
-    <location includeDependencyDepth="none" missingManifest="error" type="Maven">
-      <dependencies>
-        <dependency>
-          <groupId>org.apache.commons</groupId>
-          <artifactId>commons-lang3</artifactId>
-          <version>3.20.0</version>
-          <type>jar</type>
-        </dependency>
-        <dependency>
-          <groupId>commons-codec</groupId>
-          <artifactId>commons-codec</artifactId>
-          <version>1.17.1</version>
-          <type>jar</type>
-        </dependency>
-        <dependency>
-          <groupId>org.mozilla</groupId>
-          <artifactId>rhino</artifactId>
-          <version>1.7.14</version>
-          <type>jar</type>
-        </dependency>
-        <dependency>
-          <groupId>info.picocli</groupId>
-          <artifactId>picocli</artifactId>
-          <version>4.7.6</version>
-          <type>jar</type>
-        </dependency>
-      </dependencies>
-    </location>
-
-    <!-- Plain jars (no OSGi manifest): wrap them with bnd. We only use the core
-         APIs, so exclude the optional XML/ant integration imports. -->
-    <location includeDependencyDepth="none" missingManifest="generate" type="Maven">
-      <dependencies>
-        <dependency>
-          <groupId>org.antlr</groupId>
-          <artifactId>antlr-runtime</artifactId>
-          <version>3.5.2</version>
-          <type>jar</type>
-        </dependency>
-      </dependencies>
-      <instructions><![CDATA[
-Bundle-SymbolicName: ${mvnGroupId}.${mvnArtifactId}
-Bundle-Version: ${mvnVersion}
-Import-Package: !com.thoughtworks.xstream.*,!nu.xom.*,!org.apache.tools.ant.*,!org.antlr.stringtemplate.*,*
-Export-Package: *
-      ]]></instructions>
+    <!-- Third-party libraries from the Eclipse Orbit 2026-06 aggregation, as
+         OSGi bundles, so the whole target resolves in stock PDE (no m2e-pde
+         needed) as well as in the Tycho build. The bundles depend on these via
+         Import-Package, so the exact symbolic names here are not significant. -->
+    <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
+      <unit id="org.apache.commons.lang3" version="0.0.0"/>
+      <unit id="org.apache.commons.commons-codec" version="0.0.0"/>
+      <unit id="org.apache.commons.cli" version="0.0.0"/>
+      <unit id="org.mozilla.rhino" version="0.0.0"/>
+      <unit id="org.antlr.runtime" version="0.0.0"/>
+      <repository location="https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2026-06"/>
     </location>
   </locations>
 </target>
