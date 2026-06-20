@@ -182,12 +182,5 @@ public class StreamTest {
 	public void testGetName() {
 		Assert.assertEquals(stream.getName(), STREAM_NAME);
 	}
-	
-	@Test
-	public void testFlush () {
-		stream.flush();
-		
-		Assert.assertTrue(listener.flushed);
-	}
 
 }

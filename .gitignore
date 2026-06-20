@@ -1,7 +1,19 @@
+# Build output
+target/
+src-gen/
+bin/
 *.class
-*.swp
 *.tokens
-bin
-workspace
+
+# Eclipse / runtime workspace
+workspace/
+.metadata/
+
+# Editor scratch files
+*.swp
+
+# Legacy build artifact names
 warlock2*.jar
-target
+
+# Generated at build time from warlock-updates.properties-source
+bundles/cc.warlock.rcp/warlock-updates.properties

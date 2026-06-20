@@ -2,7 +2,7 @@ Manifest-Version: 1.0
 Bundle-ManifestVersion: 2
 Bundle-Name: Warlock Core Test Plug-in
 Bundle-SymbolicName: cc.warlock.core.test
-Bundle-Version: 2.0.0
+Bundle-Version: 2.0.0.qualifier
 Bundle-Activator: cc.warlock.core.test.Activator
 Require-Bundle: org.eclipse.core.runtime,
  cc.warlock.core,
@@ -10,4 +10,4 @@ Require-Bundle: org.eclipse.core.runtime,
  cc.warlock.core.stormfront,
  org.junit
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+Bundle-RequiredExecutionEnvironment: JavaSE-17

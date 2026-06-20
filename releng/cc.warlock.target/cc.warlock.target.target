@@ -1,17 +1,64 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<?pde version="3.8"?><target name="cc.warlock.target" sequenceNumber="5">
-<locations>
-<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-<unit id="org.eclipse.equinox.sdk.feature.group" version="3.12.0.v20160829-1338"/>
-<unit id="org.eclipse.platform.sdk" version="4.6.1.M20160907-1200"/>
-<unit id="org.eclipse.rcp.feature.group" version="4.6.1.v20160907-1200"/>
-<repository location="http://download.eclipse.org/eclipse/updates/4.6"/>
-</location>
-<location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
-<unit id="org.apache.commons.codec" version="1.6.0.v201305230611"/>
-<unit id="org.mozilla.javascript" version="1.7.5.v201504281450"/>
-<unit id="org.apache.commons.lang3" version="3.1.0.v201403281430"/>
-<repository location="http://download.eclipse.org/tools/orbit/downloads/drops/R20160520211859/repository/"/>
-</location>
-</locations>
+<?pde version="3.8"?>
+<target name="cc.warlock.target" sequenceNumber="100">
+  <locations>
+    <!-- Eclipse platform / RCP from the 2024-12 simultaneous release. -->
+    <location includeAllPlatforms="false" includeConfigurePhase="true" includeMode="planner" includeSource="true" type="InstallableUnit">
+      <unit id="org.eclipse.rcp.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.platform.feature.group" version="0.0.0"/>
+      <unit id="org.eclipse.equinox.executable.feature.group" version="0.0.0"/>
+      <unit id="org.junit" version="0.0.0"/>
+      <unit id="org.hamcrest.core" version="0.0.0"/>
+      <repository location="https://download.eclipse.org/releases/2024-12"/>
+    </location>
+
+    <!-- Third-party libraries that already ship a valid OSGi manifest. -->
+    <location includeDependencyDepth="none" missingManifest="error" type="Maven">
+      <dependencies>
+        <dependency>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-lang3</artifactId>
+          <version>3.20.0</version>
+          <type>jar</type>
+        </dependency>
+        <dependency>
+          <groupId>commons-codec</groupId>
+          <artifactId>commons-codec</artifactId>
+          <version>1.17.1</version>
+          <type>jar</type>
+        </dependency>
+        <dependency>
+          <groupId>org.mozilla</groupId>
+          <artifactId>rhino</artifactId>
+          <version>1.7.14</version>
+          <type>jar</type>
+        </dependency>
+      </dependencies>
+    </location>
+
+    <!-- Plain jars (no OSGi manifest): wrap them with bnd. We only use the core
+         APIs, so exclude the optional XML/ant integration imports. -->
+    <location includeDependencyDepth="none" missingManifest="generate" type="Maven">
+      <dependencies>
+        <dependency>
+          <groupId>org.antlr</groupId>
+          <artifactId>antlr-runtime</artifactId>
+          <version>3.5.2</version>
+          <type>jar</type>
+        </dependency>
+        <dependency>
+          <groupId>com.martiansoftware</groupId>
+          <artifactId>jsap</artifactId>
+          <version>2.1</version>
+          <type>jar</type>
+        </dependency>
+      </dependencies>
+      <instructions><![CDATA[
+Bundle-SymbolicName: ${mvnGroupId}.${mvnArtifactId}
+Bundle-Version: ${mvnVersion}
+Import-Package: !com.thoughtworks.xstream.*,!nu.xom.*,!org.apache.tools.ant.*,!org.antlr.stringtemplate.*,*
+Export-Package: *
+      ]]></instructions>
+    </location>
+  </locations>
 </target>
